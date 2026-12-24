@@ -1,0 +1,34 @@
+# Python environments & caches
+env/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Secrets & local credentials
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.key
+*.pem
+*.p12
+
+# Generated dataset artifacts (auto-generated cleanly in ~3.5s on cold boot)
+data/*.csv
+data/*.tmp
+data/.pipeline.lock
+reports/*.txt
+reports/*.tmp
+*.tmp
+
+# OS & editor files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

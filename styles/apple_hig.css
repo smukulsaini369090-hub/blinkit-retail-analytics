@@ -1,0 +1,841 @@
+/* ==========================================================================
+   Apple iOS / macOS HIG & Liquid Glass Design System for Streamlit 1.69
+   Adaptive Light & Dark parity · Zero external CDN requests · GPU-safe 120Hz
+   ========================================================================== */
+
+:root {
+    --font-apple-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "SF Pro Rounded", "Inter", system-ui, sans-serif;
+    --font-apple-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "SF Pro Rounded", "Inter", system-ui, sans-serif;
+    --font-apple-mono: "SF Mono", ui-monospace, Menlo, Monaco, "Cascadia Mono", monospace;
+
+    /* Concentric radii (Apple Concentricity Rule) */
+    --radius-card: 20px;
+    --radius-dock: 18px;
+    --radius-sheet: 20px;
+    --radius-popover: 16px;
+    --radius-table: 14px;
+    --radius-banner: 14px;
+    --radius-seg-track: 12px;
+    --radius-seg-thumb: 9px;
+    --radius-ctrl: 11px;
+    --radius-pill: 9999px;
+
+    /* Calibrated Apple Motion Physics */
+    --ease-apple-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-apple-tactile: cubic-bezier(0.2, 0.8, 0.2, 1);
+    --ease-apple-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* Default Light Mode semantic tokens (overridden cleanly for Dark Mode) */
+    --apple-canvas: #F5F5F7;
+    --apple-canvas-glow-a: rgba(10, 126, 38, 0.045);
+    --apple-canvas-glow-b: rgba(13, 148, 136, 0.032);
+    --apple-surface-card: rgba(255, 255, 255, 0.88);
+    --apple-surface-card-solid: #FFFFFF;
+    --apple-surface-hover: rgba(255, 255, 255, 0.96);
+    --apple-glass-bg: rgba(255, 255, 255, 0.72);
+    --apple-glass-popover: rgba(255, 255, 255, 0.82);
+    --apple-glass-header: rgba(245, 245, 247, 0.72);
+    --apple-glass-blur: 24px;
+    --apple-glass-sat: 180%;
+
+    --apple-accent: #0A7E26;
+    --apple-accent-hover: #086A20;
+    --apple-accent-ink: #FFFFFF;
+    --apple-accent-soft: rgba(10, 126, 38, 0.10);
+    --apple-accent-border: rgba(10, 126, 38, 0.24);
+    --apple-accent-glow: rgba(10, 126, 38, 0.16);
+    --apple-banner-bg: rgba(10, 126, 38, 0.06);
+    --apple-banner-border: rgba(10, 126, 38, 0.16);
+
+    --apple-teal: #0D9488;
+    --apple-amber: #D97706;
+    --apple-indigo: #4F46E5;
+    --apple-red: #D70015;
+    --apple-red-soft: rgba(215, 0, 21, 0.09);
+
+    --apple-text-1: #1D1D1F;
+    --apple-text-2: #6E6E73;
+    --apple-text-3: #86868B;
+
+    --apple-border: rgba(0, 0, 0, 0.065);
+    --apple-border-strong: rgba(0, 0, 0, 0.11);
+    --apple-specular: rgba(255, 255, 255, 0.85);
+    --apple-track-bg: rgba(118, 118, 128, 0.12);
+    --apple-thumb-bg: #FFFFFF;
+    --apple-ctrl-bg: rgba(255, 255, 255, 0.78);
+    --apple-ctrl-hover: rgba(0, 0, 0, 0.045);
+    --apple-table-head: #F2F2F7;
+    --apple-table-row-hover: rgba(10, 126, 38, 0.045);
+    --apple-scrim: rgba(0, 0, 0, 0.26);
+    --apple-scrollbar: rgba(0, 0, 0, 0.18);
+    --apple-scrollbar-hover: rgba(0, 0, 0, 0.32);
+
+    /* Multi-stage diffused shadows */
+    --shadow-card:
+        0 1px 2px rgba(0, 0, 0, 0.03),
+        0 8px 24px -6px rgba(0, 0, 0, 0.055),
+        inset 0 1px 0 var(--apple-specular);
+    --shadow-card-hover:
+        0 2px 6px rgba(0, 0, 0, 0.04),
+        0 16px 36px -8px rgba(0, 0, 0, 0.09),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    --shadow-dock:
+        0 1px 2px rgba(0, 0, 0, 0.03),
+        0 10px 30px -10px rgba(0, 0, 0, 0.07),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+    --shadow-thumb:
+        0 1px 3px rgba(0, 0, 0, 0.10),
+        0 1px 1px rgba(0, 0, 0, 0.05);
+    --shadow-floating:
+        0 20px 50px -12px rgba(0, 0, 0, 0.22),
+        0 0 0 1px var(--apple-border);
+}
+
+/* Dark Mode semantic token override injected dynamically via st.context.theme.type */
+/*__APPLE_DARK_TOKENS_HOOK__*/
+
+/* ==========================================================================
+   1. Base Canvas, Antialiasing & Calm Chrome
+   ========================================================================== */
+html,
+body,
+.stApp {
+    font-family: var(--font-apple-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+}
+
+.stApp {
+    background-color: var(--apple-canvas);
+    background-image:
+        radial-gradient(1200px 520px at 14% -8%, var(--apple-canvas-glow-a), transparent 62%),
+        radial-gradient(960px 460px at 88% -4%, var(--apple-canvas-glow-b), transparent 60%);
+    color: var(--apple-text-1);
+    overflow-x: clip;
+}
+
+::selection {
+    background: var(--apple-accent-soft);
+    color: var(--apple-text-1);
+}
+
+/* Hide noisy default decoration bar and footer; keep header translucent for Settings / Theme toggle */
+[data-testid="stDecoration"],
+footer {
+    display: none !important;
+}
+
+header[data-testid="stHeader"] {
+    background: var(--apple-glass-header) !important;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid var(--apple-border);
+    transition: background-color 220ms var(--ease-apple-smooth);
+}
+
+.stMainBlockContainer,
+.block-container {
+    max-width: 1480px !important;
+    padding-bottom: 3rem !important;
+}
+
+/* Smooth stale transition — eliminate harsh grey flicker during reruns */
+[data-stale="true"] {
+    opacity: 0.78 !important;
+    transition: opacity 140ms var(--ease-apple-smooth) !important;
+}
+
+/* Subtle Apple-style scrollbars */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--apple-scrollbar);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--apple-scrollbar-hover);
+    border: 2px solid transparent;
+    background-clip: content-box;
+}
+
+/* Keyboard focus ring parity */
+:focus-visible {
+    outline: 2px solid var(--apple-accent) !important;
+    outline-offset: 2px !important;
+}
+
+/* ==========================================================================
+   2. Optical Typography & Mandatory Tabular Numerals
+   ========================================================================== */
+.stApp h1 {
+    font-family: var(--font-apple-display) !important;
+    font-size: clamp(1.55rem, 2.2vw, 1.95rem) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.03em !important;
+    line-height: 1.15 !important;
+    color: var(--apple-text-1) !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+.stApp h2,
+.stApp h3 {
+    font-family: var(--font-apple-display) !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.018em !important;
+    color: var(--apple-text-1) !important;
+}
+
+.stApp code,
+.stApp pre {
+    font-family: var(--font-apple-mono) !important;
+}
+
+/* Tabular lining numerals across metrics, deltas, tables, badges, pills, captions */
+[data-testid="stMetricValue"],
+[data-testid="stMetricDelta"],
+[data-testid="stDataFrame"],
+[data-testid="stTable"],
+[data-testid="stCaptionContainer"],
+[data-testid="stBadge"],
+.apple-num,
+.apple-status-pill,
+.apple-takeaway-text {
+    font-variant-numeric: tabular-nums lining-nums;
+    font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+[data-testid="stCaptionContainer"] {
+    font-size: 0.78rem !important;
+    line-height: 1.45 !important;
+    color: var(--apple-text-2) !important;
+    letter-spacing: -0.002em;
+}
+
+/* ==========================================================================
+   3. Header Toolbar (macOS Unified Titlebar Vibe)
+   ========================================================================== */
+.st-key-header_bar {
+    padding: 0.15rem 0 0.35rem 0;
+}
+
+.apple-title-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 4px;
+    flex-wrap: wrap;
+}
+
+.apple-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    background: var(--apple-accent-soft);
+    border: 1px solid var(--apple-accent-border);
+    color: var(--apple-accent);
+    font-size: 0.73rem;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.apple-status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--apple-accent);
+    box-shadow: 0 0 0 3px var(--apple-accent-soft);
+    flex-shrink: 0;
+}
+
+.apple-provenance-inline {
+    font-size: 0.78rem;
+    color: var(--apple-text-2);
+    letter-spacing: -0.002em;
+}
+
+/* ==========================================================================
+   4. Floating Liquid Glass Filter Dock
+   ========================================================================== */
+.st-key-filter_dock {
+    background: var(--apple-glass-bg) !important;
+    backdrop-filter: blur(var(--apple-glass-blur)) saturate(var(--apple-glass-sat));
+    -webkit-backdrop-filter: blur(var(--apple-glass-blur)) saturate(var(--apple-glass-sat));
+    border: 1px solid var(--apple-border) !important;
+    border-radius: var(--radius-dock) !important;
+    box-shadow: var(--shadow-dock) !important;
+    padding: 0.85rem 1.05rem !important;
+    transition: border-color 220ms var(--ease-apple-smooth), box-shadow 260ms var(--ease-apple-spring);
+}
+
+.st-key-filter_dock > div {
+    border: none !important;
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+/* Metadata slice bar below filter dock */
+.apple-slice-bar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    font-size: 0.78rem;
+    color: var(--apple-text-2);
+    padding: 2px 4px;
+    font-variant-numeric: tabular-nums lining-nums;
+}
+
+.apple-slice-bar strong {
+    color: var(--apple-text-1);
+    font-weight: 600;
+}
+
+.apple-slice-dot {
+    color: var(--apple-text-3);
+}
+
+/* ==========================================================================
+   5. KPI Cards — Apple Stocks / Fitness Tiles with Staggered Reveal
+   ========================================================================== */
+@keyframes appleReveal {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.st-key-kpi_grid [data-testid="stMetric"] {
+    background: var(--apple-surface-card) !important;
+    border: 1px solid var(--apple-border) !important;
+    border-radius: var(--radius-card) !important;
+    padding: 18px 20px !important;
+    box-shadow: var(--shadow-card) !important;
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    transition:
+        transform 260ms var(--ease-apple-spring),
+        box-shadow 260ms var(--ease-apple-spring),
+        border-color 220ms var(--ease-apple-smooth),
+        background-color 220ms var(--ease-apple-smooth);
+    animation: appleReveal 380ms var(--ease-apple-spring) both;
+}
+
+.st-key-kpi_grid > div:nth-child(1) [data-testid="stMetric"] { animation-delay: 0ms; }
+.st-key-kpi_grid > div:nth-child(2) [data-testid="stMetric"] { animation-delay: 45ms; }
+.st-key-kpi_grid > div:nth-child(3) [data-testid="stMetric"] { animation-delay: 90ms; }
+.st-key-kpi_grid > div:nth-child(4) [data-testid="stMetric"] { animation-delay: 135ms; }
+
+@media (hover: hover) and (pointer: fine) {
+    .st-key-kpi_grid [data-testid="stMetric"]:hover {
+        transform: translateY(-2.5px);
+        background: var(--apple-surface-hover) !important;
+        border-color: var(--apple-accent-border) !important;
+        box-shadow:
+            var(--shadow-card-hover),
+            0 0 0 1px var(--apple-accent-soft) !important;
+    }
+}
+
+[data-testid="stMetricLabel"] {
+    font-size: 0.8125rem !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.005em !important;
+    color: var(--apple-text-2) !important;
+    margin-bottom: 4px !important;
+}
+
+[data-testid="stMetricValue"] {
+    font-family: var(--font-apple-display) !important;
+    font-size: clamp(1.55rem, 2vw, 1.95rem) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.03em !important;
+    line-height: 1.12 !important;
+    color: var(--apple-text-1) !important;
+}
+
+[data-testid="stMetricDelta"] {
+    border-radius: var(--radius-pill) !important;
+    padding: 2px 8px !important;
+    font-size: 0.75rem !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.005em !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    width: fit-content !important;
+    margin-top: 6px !important;
+}
+
+/* ==========================================================================
+   6. Apple Intelligence / Spotlight Takeaway Banner
+   ========================================================================== */
+.apple-takeaway {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    background: var(--apple-banner-bg);
+    border: 1px solid var(--apple-banner-border);
+    border-radius: var(--radius-banner);
+    padding: 11px 16px;
+    box-shadow: inset 0 1px 0 var(--apple-specular);
+    font-size: 0.855rem;
+    line-height: 1.45;
+    color: var(--apple-text-1);
+    font-variant-numeric: tabular-nums lining-nums;
+}
+
+.apple-takeaway-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    background: var(--apple-accent-soft);
+    color: var(--apple-accent);
+    font-size: 0.72rem;
+    font-weight: 650;
+    letter-spacing: -0.002em;
+    white-space: nowrap;
+}
+
+.apple-takeaway strong {
+    font-weight: 650;
+    color: var(--apple-text-1);
+}
+
+/* ==========================================================================
+   7. Content Cards (`st.card` containers) — 4-Layer Elevation
+   ========================================================================== */
+[data-testid="stCard"],
+[class*="st-key-card_"] {
+    border-radius: var(--radius-card) !important;
+}
+
+[data-testid="stCard"] {
+    background: var(--apple-surface-card) !important;
+    border: 1px solid var(--apple-border) !important;
+    box-shadow: var(--shadow-card) !important;
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+    transition:
+        border-color 240ms var(--ease-apple-smooth),
+        box-shadow 260ms var(--ease-apple-spring);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    [data-testid="stCard"]:hover {
+        border-color: var(--apple-border-strong) !important;
+        box-shadow: var(--shadow-card-hover) !important;
+    }
+}
+
+/* Ensure st.card header title carries Apple optical tracking */
+[data-testid="stCard"] h1,
+[data-testid="stCard"] h2,
+[data-testid="stCard"] h3,
+[data-testid="stCard"] h4,
+[data-testid="stCard"] [data-testid="stCardHeader"] {
+    font-family: var(--font-apple-display) !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.018em !important;
+}
+
+/* Fallback card styling for explicit .st-key-card_* wrappers if Streamlit renders cards via wrapper */
+[class*="st-key-card_"] > div[data-testid="stVerticalBlockBorderWrapper"] {
+    background: var(--apple-surface-card) !important;
+    border: 1px solid var(--apple-border) !important;
+    border-radius: var(--radius-card) !important;
+    box-shadow: var(--shadow-card) !important;
+    transition:
+        border-color 240ms var(--ease-apple-smooth),
+        box-shadow 260ms var(--ease-apple-spring);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    [class*="st-key-card_"] > div[data-testid="stVerticalBlockBorderWrapper"]:hover {
+        border-color: var(--apple-border-strong) !important;
+        box-shadow: var(--shadow-card-hover) !important;
+    }
+}
+
+/* Empty state recovery card */
+.st-key-empty_state > div[data-testid="stVerticalBlockBorderWrapper"],
+.st-key-empty_state {
+    background: var(--apple-surface-card) !important;
+    border: 1px solid var(--apple-border) !important;
+    border-radius: var(--radius-card) !important;
+    box-shadow: var(--shadow-card) !important;
+    padding: 0.75rem 1rem !important;
+}
+
+/* ==========================================================================
+   8. Controls: Buttons, Capsule Pills, Concentric Segmented Controls & Popovers
+   ========================================================================== */
+.stButton > button,
+.stDownloadButton > button,
+[data-testid="stPopover"] > button,
+[data-testid="stMenuButton"] button {
+    border-radius: var(--radius-ctrl) !important;
+    font-family: var(--font-apple-sans) !important;
+    font-weight: 550 !important;
+    letter-spacing: -0.008em !important;
+    transition:
+        transform 160ms var(--ease-apple-tactile),
+        background-color 180ms var(--ease-apple-smooth),
+        border-color 180ms var(--ease-apple-smooth),
+        box-shadow 180ms var(--ease-apple-smooth),
+        color 160ms var(--ease-apple-smooth) !important;
+}
+
+.stButton > button:active,
+.stDownloadButton > button:active,
+[data-testid="stPopover"] > button:active,
+[data-testid="stMenuButton"] button:active {
+    transform: scale(0.975) !important;
+}
+
+/* Secondary / Toolbar buttons — refined macOS hairline control */
+.stButton > button[kind="secondary"],
+[data-testid="stPopover"] > button,
+[data-testid="stMenuButton"] button[kind="secondary"] {
+    background: var(--apple-ctrl-bg) !important;
+    border: 1px solid var(--apple-border-strong) !important;
+    color: var(--apple-text-1) !important;
+    box-shadow: inset 0 1px 0 var(--apple-specular), 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .stButton > button[kind="secondary"]:hover,
+    [data-testid="stPopover"] > button:hover,
+    [data-testid="stMenuButton"] button[kind="secondary"]:hover {
+        background: var(--apple-surface-hover) !important;
+        border-color: var(--apple-accent-border) !important;
+    }
+}
+
+/* Tertiary buttons */
+.stButton > button[kind="tertiary"] {
+    color: var(--apple-text-2) !important;
+    border-radius: var(--radius-ctrl) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .stButton > button[kind="tertiary"]:hover {
+        background: var(--apple-ctrl-hover) !important;
+        color: var(--apple-text-1) !important;
+    }
+}
+
+/* Hide Streamlit's Main menu only during the ~50ms programmatic theme sync */
+html[data-apple-theme-sync="1"] [data-testid="stMainMenuList"],
+html[data-apple-theme-sync="1"] [data-baseweb="popover"]:has([data-testid="stMainMenuList"]) {
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
+
+/* Theme switch pill button in header toolbar */
+.st-key-theme_toggle_btn button {
+    border-radius: var(--radius-pill) !important;
+    background: var(--apple-ctrl-bg) !important;
+    border: 1px solid var(--apple-border-strong) !important;
+    color: var(--apple-text-1) !important;
+    box-shadow: inset 0 1px 0 var(--apple-specular), 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .st-key-theme_toggle_btn button:hover {
+        background: var(--apple-surface-hover) !important;
+        border-color: var(--apple-accent-border) !important;
+        color: var(--apple-accent) !important;
+    }
+}
+
+/* Primary button — Apple System Green with crisp accessible ink */
+.stButton > button[kind="primary"],
+.stDownloadButton > button[kind="primary"] {
+    background: var(--apple-accent) !important;
+    border: 1px solid transparent !important;
+    color: var(--apple-accent-ink) !important;
+    font-weight: 600 !important;
+    box-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.12),
+        0 4px 14px -4px var(--apple-accent-glow),
+        inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .stButton > button[kind="primary"]:hover,
+    .stDownloadButton > button[kind="primary"]:hover {
+        background: var(--apple-accent-hover) !important;
+        box-shadow:
+            0 2px 6px rgba(0, 0, 0, 0.14),
+            0 8px 20px -4px var(--apple-accent-glow),
+            inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+    }
+}
+
+/* Capsule filter pills (`st.pills`) */
+[data-testid="stPills"] button,
+[data-testid="stButtonGroup"] button[kind="pills"],
+[data-testid="stButtonGroup"] button[kind="pillsActive"] {
+    border-radius: var(--radius-pill) !important;
+    font-size: 0.80rem !important;
+    font-weight: 500 !important;
+    letter-spacing: -0.005em !important;
+    transition:
+        transform 160ms var(--ease-apple-tactile),
+        background-color 180ms var(--ease-apple-smooth),
+        border-color 180ms var(--ease-apple-smooth),
+        color 160ms var(--ease-apple-smooth),
+        box-shadow 180ms var(--ease-apple-smooth) !important;
+}
+
+[data-testid="stButtonGroup"] button[kind="pills"] {
+    background: var(--apple-ctrl-bg) !important;
+    border: 1px solid var(--apple-border-strong) !important;
+    color: var(--apple-text-1) !important;
+    box-shadow: inset 0 1px 0 var(--apple-specular) !important;
+}
+
+[data-testid="stButtonGroup"] button[kind="pillsActive"] {
+    background: var(--apple-accent-soft) !important;
+    border: 1px solid var(--apple-accent) !important;
+    color: var(--apple-accent) !important;
+    font-weight: 600 !important;
+    box-shadow: 0 2px 8px -2px var(--apple-accent-glow) !important;
+}
+
+[data-testid="stButtonGroup"] button[kind="pills"]:active,
+[data-testid="stButtonGroup"] button[kind="pillsActive"]:active {
+    transform: scale(0.965) !important;
+}
+
+/* Concentric macOS Segmented Control (`12px` track, `3px` padding, `9px` active thumb) */
+[data-testid="stButtonGroup"] > div:has(button[kind="segmented_control"]),
+[data-testid="stButtonGroup"] > div:has(button[kind="segmented_controlActive"]) {
+    background: var(--apple-track-bg) !important;
+    border-radius: var(--radius-seg-track) !important;
+    padding: 3px !important;
+    gap: 2px !important;
+    border: 1px solid var(--apple-border) !important;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+
+[data-testid="stButtonGroup"] button[kind="segmented_control"],
+[data-testid="stButtonGroup"] button[kind="segmented_controlActive"] {
+    border-radius: var(--radius-seg-thumb) !important;
+    border: none !important;
+    font-size: 0.80rem !important;
+    font-weight: 550 !important;
+    letter-spacing: -0.006em !important;
+    transition:
+        transform 160ms var(--ease-apple-tactile),
+        background-color 180ms var(--ease-apple-smooth),
+        color 160ms var(--ease-apple-smooth),
+        box-shadow 180ms var(--ease-apple-spring) !important;
+}
+
+[data-testid="stButtonGroup"] button[kind="segmented_control"] {
+    background: transparent !important;
+    color: var(--apple-text-2) !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    [data-testid="stButtonGroup"] button[kind="segmented_control"]:hover {
+        color: var(--apple-text-1) !important;
+    }
+}
+
+[data-testid="stButtonGroup"] button[kind="segmented_controlActive"] {
+    background: var(--apple-thumb-bg) !important;
+    color: var(--apple-text-1) !important;
+    font-weight: 600 !important;
+    box-shadow: var(--shadow-thumb) !important;
+}
+
+[data-testid="stButtonGroup"] button[kind="segmented_control"]:active,
+[data-testid="stButtonGroup"] button[kind="segmented_controlActive"]:active {
+    transform: scale(0.975) !important;
+}
+
+/* Text input & search chrome */
+[data-testid="stTextInput"] input {
+    border-radius: var(--radius-ctrl) !important;
+    background: var(--apple-ctrl-bg) !important;
+    border: 1px solid var(--apple-border-strong) !important;
+    color: var(--apple-text-1) !important;
+    transition: border-color 180ms var(--ease-apple-smooth), box-shadow 180ms var(--ease-apple-smooth);
+}
+
+[data-testid="stTextInput"] input:focus {
+    border-color: var(--apple-accent) !important;
+    box-shadow: 0 0 0 3px var(--apple-accent-soft) !important;
+}
+
+/* Popover Liquid Glass Floating Sheet */
+[data-testid="stPopoverBody"],
+[data-baseweb="popover"] > div {
+    background: var(--apple-glass-popover) !important;
+    backdrop-filter: blur(26px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(26px) saturate(190%) !important;
+    border: 1px solid var(--apple-border-strong) !important;
+    border-radius: var(--radius-popover) !important;
+    box-shadow: var(--shadow-floating) !important;
+}
+
+/* Expander clean styling */
+[data-testid="stExpander"] details {
+    background: var(--apple-surface-card) !important;
+    border: 1px solid var(--apple-border) !important;
+    border-radius: var(--radius-table) !important;
+    box-shadow: var(--shadow-card) !important;
+    overflow: hidden;
+}
+
+[data-testid="stExpander"] summary {
+    font-weight: 550 !important;
+    letter-spacing: -0.008em !important;
+    color: var(--apple-text-1) !important;
+}
+
+/* ==========================================================================
+   9. Dataframes & Tables
+   ========================================================================== */
+[data-testid="stDataFrame"] {
+    border-radius: var(--radius-table) !important;
+    border: 1px solid var(--apple-border) !important;
+    overflow: hidden;
+}
+
+[data-testid="stTable"] {
+    border-radius: var(--radius-table) !important;
+    overflow: hidden;
+}
+
+[data-testid="stTable"] table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+}
+
+[data-testid="stTable"] tr {
+    border-bottom: 1px solid var(--apple-border) !important;
+    transition: background-color 140ms var(--ease-apple-smooth);
+}
+
+[data-testid="stTable"] tbody tr:hover {
+    background: var(--apple-table-row-hover) !important;
+}
+
+[data-testid="stTable"] td,
+[data-testid="stTable"] th {
+    padding: 9px 10px !important;
+    font-size: 0.84rem !important;
+    border-color: var(--apple-border) !important;
+}
+
+/* ==========================================================================
+   10. Right-Side Inspector Drawers (`@st.dialog(position="right")`)
+   ========================================================================== */
+@keyframes appleSheetIn {
+    from {
+        opacity: 0;
+        transform: translateX(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+div[data-baseweb="modal"] > div[role="dialog"],
+[data-testid="stDialog"] [role="dialog"] {
+    background: var(--apple-glass-popover) !important;
+    backdrop-filter: blur(28px) saturate(190%) !important;
+    -webkit-backdrop-filter: blur(28px) saturate(190%) !important;
+    border: 1px solid var(--apple-border-strong) !important;
+    border-radius: var(--radius-sheet) !important;
+    box-shadow: var(--shadow-floating) !important;
+    animation: appleSheetIn 320ms var(--ease-apple-spring) both;
+}
+
+/* Blurred frosted scrim behind Inspector Sheets */
+div[data-baseweb="modal"] [data-baseweb="backdrop"],
+[data-testid="stDialog"] {
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+}
+
+/* Elevated metric tiles inside Inspector Drawer */
+[role="dialog"] [data-testid="stMetric"] {
+    background: var(--apple-surface-card) !important;
+    border: 1px solid var(--apple-border) !important;
+    border-radius: 16px !important;
+    padding: 14px 16px !important;
+    box-shadow: var(--shadow-card) !important;
+}
+
+/* ==========================================================================
+   11. Responsive & Coarse-Pointer Ergonomics
+   ========================================================================== */
+@media (max-width: 900px), (pointer: coarse) {
+    .stButton > button,
+    .stDownloadButton > button,
+    [data-testid="stPopover"] > button,
+    [data-testid="stMenuButton"] button {
+        min-height: 44px;
+    }
+
+    .stMainBlockContainer,
+    .block-container {
+        padding-bottom: 2.5rem !important;
+    }
+
+    .st-key-filter_dock {
+        padding: 0.75rem 0.85rem !important;
+    }
+}
+
+/* ==========================================================================
+   12. Accessibility: Reduced Motion Fallback
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 120ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    .st-key-kpi_grid [data-testid="stMetric"]:hover,
+    .stButton > button:active,
+    .stDownloadButton > button:active,
+    [data-testid="stPopover"] > button:active,
+    [data-testid="stMenuButton"] button:active,
+    [data-testid="stButtonGroup"] button:active {
+        transform: none !important;
+    }
+}

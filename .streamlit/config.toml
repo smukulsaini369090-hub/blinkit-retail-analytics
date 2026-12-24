@@ -1,0 +1,148 @@
+# Blinkit retail analytics — Apple HIG dual-mode Streamlit theme & security config
+# Authentic offline-first Apple system font stacks (zero external CDN requests).
+# Sequential palettes contain exactly 10 stops as required by Streamlit 1.69+.
+
+[server]
+enableXsrfProtection = true
+enableCORS = true
+headless = true
+
+[client]
+showErrorDetails = "none"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+font = "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display', 'Inter', system-ui, sans-serif"
+headingFont = "-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'SF Pro Rounded', 'Inter', system-ui, sans-serif"
+codeFont = "'SF Mono', ui-monospace, Menlo, Monaco, 'Cascadia Mono', monospace"
+baseFontSize = 14
+baseFontWeight = 400
+codeFontSize = "12.5px"
+codeFontWeight = 400
+headingFontSizes = ["28px", "20px", "16px", "15px", "14px", "12px"]
+headingFontWeights = [700, 650, 600, 600, 500, 500]
+metricValueFontSize = "1.75rem"
+metricValueFontWeight = 700
+baseRadius = "12px"
+buttonRadius = "11px"
+showWidgetBorder = true
+showSidebarBorder = true
+linkUnderline = false
+paddingTop = "1.25rem"
+paddingBottom = "3rem"
+
+[theme.sidebar]
+paddingTop = "1rem"
+paddingBottom = "1.5rem"
+
+[theme.light]
+primaryColor = "#0A7E26"
+backgroundColor = "#F5F5F7"
+secondaryBackgroundColor = "#FFFFFF"
+codeBackgroundColor = "#EFEFF4"
+textColor = "#1D1D1F"
+linkColor = "#086A20"
+borderColor = "#E5E5EA"
+codeTextColor = "#2C2C2E"
+greenColor = "#0A7E26"
+greenBackgroundColor = "#E6F4E9"
+greenTextColor = "#086A20"
+yellowColor = "#B45309"
+yellowBackgroundColor = "#FEF3C7"
+yellowTextColor = "#92400E"
+orangeColor = "#C2410C"
+redColor = "#D70015"
+blueColor = "#0D9488"
+violetColor = "#4F46E5"
+grayColor = "#6E6E73"
+chartCategoricalColors = [
+    "#0A7E26",
+    "#0D9488",
+    "#D97706",
+    "#4F46E5",
+    "#6E6E73",
+    "#059669",
+    "#B45309",
+    "#334155",
+]
+chartSequentialColors = [
+    "#ECF7EE",
+    "#D4EED9",
+    "#B2DFBB",
+    "#8AD099",
+    "#5EBC73",
+    "#38A453",
+    "#1C8E39",
+    "#0A7E26",
+    "#08621D",
+    "#064214",
+]
+dataframeBorderColor = "#E2E2E7"
+dataframeHeaderBackgroundColor = "#F2F2F7"
+dataframeHeaderTextColor = "#3A3A3C"
+
+[theme.dark]
+primaryColor = "#1B8039"
+backgroundColor = "#0B0D0C"
+secondaryBackgroundColor = "#181C1A"
+codeBackgroundColor = "#1F2421"
+textColor = "#F5F5F7"
+linkColor = "#30D158"
+borderColor = "#2B312E"
+codeTextColor = "#D7DCD9"
+greenColor = "#30D158"
+greenBackgroundColor = "#122B1A"
+greenTextColor = "#5BE07C"
+yellowColor = "#FFD60A"
+yellowBackgroundColor = "#2E260A"
+yellowTextColor = "#FFE047"
+orangeColor = "#FF9F0A"
+redColor = "#FF453A"
+blueColor = "#40C8E0"
+violetColor = "#818CF8"
+grayColor = "#A1A1A6"
+chartCategoricalColors = [
+    "#30D158",
+    "#40C8E0",
+    "#FF9F0A",
+    "#818CF8",
+    "#98989D",
+    "#34D399",
+    "#FFD60A",
+    "#64D2FF",
+]
+chartSequentialColors = [
+    "#101D14",
+    "#142B1B",
+    "#183C23",
+    "#1A4F2B",
+    "#1B6533",
+    "#1D7D3B",
+    "#229947",
+    "#28B751",
+    "#4AD970",
+    "#8EF0A6",
+]
+dataframeBorderColor = "#2B312E"
+dataframeHeaderBackgroundColor = "#1C211E"
+dataframeHeaderTextColor = "#C9CEC9"
+
+[theme.light.sidebar]
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F2F2F7"
+codeBackgroundColor = "#E8E8ED"
+textColor = "#1D1D1F"
+borderColor = "#E5E5EA"
+primaryColor = "#0A7E26"
+linkColor = "#086A20"
+
+[theme.dark.sidebar]
+backgroundColor = "#101311"
+secondaryBackgroundColor = "#181C1A"
+codeBackgroundColor = "#202623"
+textColor = "#F5F5F7"
+borderColor = "#2B312E"
+primaryColor = "#1B8039"
+linkColor = "#30D158"
