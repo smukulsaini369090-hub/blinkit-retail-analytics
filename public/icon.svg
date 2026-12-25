@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="blBg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111A14"/>
+      <stop offset="100%" stop-color="#090D0B"/>
+    </linearGradient>
+    <linearGradient id="blBarGreen" x1="0" y1="26" x2="0" y2="49" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4ADE80"/>
+      <stop offset="100%" stop-color="#16A34A"/>
+    </linearGradient>
+    <linearGradient id="blGold" x1="22" y1="12" x2="48" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF08A"/>
+      <stop offset="50%" stop-color="#FACC15"/>
+      <stop offset="100%" stop-color="#EAB308"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#blBg)" stroke="#FACC15" stroke-width="2.2"/>
+  <rect x="14.5" y="36" width="8.5" height="13" rx="2.4" fill="#16A34A"/>
+  <rect x="27.75" y="27.5" width="8.5" height="21.5" rx="2.4" fill="url(#blBarGreen)"/>
+  <rect x="41" y="16.5" width="8.5" height="32.5" rx="2.4" fill="url(#blGold)"/>
+  <path d="M27.2 10.2L17 22.8h6.6l-2.3 9.2L34 18.8h-6.6l-.2-8.6z" fill="#FDE047" stroke="#090D0B" stroke-width="1.5" stroke-linejoin="round"/>
+</svg>

@@ -58,9 +58,11 @@ VIEW_OPTIONS = [
 VIEW_LABELS = [re.sub(r"^:material/[^:]+:\s*", "", opt) for opt in VIEW_OPTIONS]
 VIEW_BY_KEY = {opt: opt for opt in VIEW_OPTIONS} | dict(zip(VIEW_LABELS, VIEW_OPTIONS, strict=True))
 
+PAGE_ICON_PATH = ROOT / "assets" / "icon.png"
+
 st.set_page_config(
     page_title="Blinkit retail analytics",
-    page_icon=":material/storefront:",
+    page_icon=str(PAGE_ICON_PATH) if PAGE_ICON_PATH.exists() else ":material/storefront:",
     layout="wide",
     initial_sidebar_state="collapsed",
 )
