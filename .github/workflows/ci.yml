@@ -39,3 +39,25 @@ jobs:
 
       - name: Run automated test suite
         run: pytest -v
+
+      - name: Verify deterministic cold-boot reproducibility (SEED = 42)
+        shell: python
+        run: |
+          import glob, hashlib, os, subprocess, sys
+          def run_once():
+              for f in glob.glob("data/*.csv"):
+                  os.remove(f)
+              subprocess.run([sys.executable, "1_generate_data.py"], check=True)
+              subprocess.run([sys.executable, "2_clean_data.py"], check=True)
+              hashes = {}
+              for f in sorted(glob.glob("data/*.csv")):
+                  h = hashlib.sha256()
+                  with open(f, "rb") as fh:
+                      for chunk in iter(lambda: fh.read(65536), b""):
+                          h.update(chunk)
+                  hashes[f] = h.hexdigest()
+              return hashes
+          first = run_once()
+          second = run_once()
+          assert first and first == second, f"Non-deterministic CSV output: {first} vs {second}"
+          print(f"REPRODUCIBILITY_OK: {first}")
