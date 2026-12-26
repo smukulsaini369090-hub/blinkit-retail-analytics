@@ -21,12 +21,14 @@ from core.analytics import (
     mode_value,
     parse_cleaning_summary,
     pipeline_file_lock,
+    resolve_slug,
     run_pipeline,
     safe_error_message,
     safe_pearson_corr,
     sanitize_csv_cell,
     sanitize_csv_for_export,
     sanitize_query_values,
+    short_format_label,
     validate_dataset_schema,
 )
 
@@ -249,3 +251,16 @@ def test_validate_dataset_schema_rejects_bad_frames() -> None:
     empty_valid = pd.DataFrame(columns=list(REQUIRED_COLUMNS))
     with pytest.raises(ValueError, match="zero rows"):
         validate_dataset_schema(empty_valid)
+
+
+def test_short_format_label_and_resolve_slug() -> None:
+    assert short_format_label("Grocery Store") == "Grocery"
+    assert short_format_label("Supermarket Type1") == "Supermarket 1"
+    assert short_format_label("Supermarket Type2") == "Supermarket 2"
+    assert short_format_label("Supermarket Type3") == "Supermarket 3"
+    assert short_format_label("Custom Format") == "Custom Format"
+
+    slugs = {"overview": "Overview", "pricing": "Pricing", "stores": "Stores"}
+    assert resolve_slug("  PRICING ", slugs, "overview") == "pricing"
+    assert resolve_slug("unknown", slugs, "overview") == "overview"
+    assert resolve_slug(None, slugs, "overview") == "overview"

@@ -302,6 +302,25 @@ def sanitize_query_values(raw_values: Sequence[str], allowed: Sequence[str]) -> 
     return cleaned
 
 
+def short_format_label(outlet_type: str) -> str:
+    """Return concise human-friendly store format labels for pills and chart legends."""
+    mapping = {
+        "Grocery Store": "Grocery",
+        "Supermarket Type1": "Supermarket 1",
+        "Supermarket Type2": "Supermarket 2",
+        "Supermarket Type3": "Supermarket 3",
+    }
+    return mapping.get(outlet_type, outlet_type)
+
+
+def resolve_slug(raw_value: str | None, slug_map: dict[str, str], default_slug: str) -> str:
+    """Normalize a raw URL slug (case-insensitive) against an explicit allowlist."""
+    if not raw_value:
+        return default_slug
+    cleaned = raw_value.strip().lower()
+    return cleaned if cleaned in slug_map else default_slug
+
+
 def filter_dataframe(source: pd.DataFrame, fkey: FilterKey) -> pd.DataFrame:
     """Apply vectorized multi-facet filters defined by FilterKey."""
     outlets, tiers, sizes, fats, items, mrp_lo, mrp_hi, disc_lo, disc_hi = fkey

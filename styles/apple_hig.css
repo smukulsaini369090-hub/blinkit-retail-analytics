@@ -137,7 +137,7 @@ header[data-testid="stHeader"] {
 .stMainBlockContainer,
 .block-container {
     max-width: 1480px !important;
-    padding-bottom: 3rem !important;
+    padding-bottom: 2.5rem !important;
 }
 
 /* Smooth stale transition — eliminate harsh grey flicker during reruns */
@@ -227,14 +227,14 @@ header[data-testid="stHeader"] {
    3. Header Toolbar (macOS Unified Titlebar Vibe)
    ========================================================================== */
 .st-key-header_bar {
-    padding: 0.15rem 0 0.35rem 0;
+    padding: 0.05rem 0 0.2rem 0;
 }
 
 .apple-title-meta {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    margin-top: 4px;
+    margin-top: 2px;
     flex-wrap: wrap;
 }
 
@@ -279,7 +279,7 @@ header[data-testid="stHeader"] {
     border: 1px solid var(--apple-border) !important;
     border-radius: var(--radius-dock) !important;
     box-shadow: var(--shadow-dock) !important;
-    padding: 0.85rem 1.05rem !important;
+    padding: 0.62rem 0.9rem !important;
     transition: border-color 220ms var(--ease-apple-smooth), box-shadow 260ms var(--ease-apple-spring);
 }
 
@@ -328,7 +328,7 @@ header[data-testid="stHeader"] {
     background: var(--apple-surface-card) !important;
     border: 1px solid var(--apple-border) !important;
     border-radius: var(--radius-card) !important;
-    padding: 18px 20px !important;
+    padding: 13px 16px !important;
     box-shadow: var(--shadow-card) !important;
     backdrop-filter: blur(12px) saturate(140%);
     -webkit-backdrop-filter: blur(12px) saturate(140%);
@@ -366,10 +366,10 @@ header[data-testid="stHeader"] {
 
 [data-testid="stMetricValue"] {
     font-family: var(--font-apple-display) !important;
-    font-size: clamp(1.55rem, 2vw, 1.95rem) !important;
+    font-size: clamp(1.42rem, 1.85vw, 1.78rem) !important;
     font-weight: 700 !important;
     letter-spacing: -0.03em !important;
-    line-height: 1.12 !important;
+    line-height: 1.15 !important;
     color: var(--apple-text-1) !important;
 }
 
@@ -396,10 +396,10 @@ header[data-testid="stHeader"] {
     background: var(--apple-banner-bg);
     border: 1px solid var(--apple-banner-border);
     border-radius: var(--radius-banner);
-    padding: 11px 16px;
+    padding: 8px 14px;
     box-shadow: inset 0 1px 0 var(--apple-specular);
-    font-size: 0.855rem;
-    line-height: 1.45;
+    font-size: 0.84rem;
+    line-height: 1.42;
     color: var(--apple-text-1);
     font-variant-numeric: tabular-nums lining-nums;
 }
@@ -449,15 +449,28 @@ header[data-testid="stHeader"] {
     }
 }
 
-/* Ensure st.card header title carries Apple optical tracking */
+/* Ensure st.card header title carries Apple optical tracking without clipping descenders or overriding Material icons */
 [data-testid="stCard"] h1,
 [data-testid="stCard"] h2,
 [data-testid="stCard"] h3,
 [data-testid="stCard"] h4,
-[data-testid="stCard"] [data-testid="stCardHeader"] {
+[data-testid="stCard"] [data-testid="stCardHeader"] [data-testid="stMarkdownContainer"] p {
     font-family: var(--font-apple-display) !important;
     font-weight: 600 !important;
-    letter-spacing: -0.018em !important;
+    letter-spacing: -0.015em !important;
+    line-height: 1.4 !important;
+    overflow: visible !important;
+    padding-bottom: 2px !important;
+}
+
+[data-testid="stCard"] [data-testid="stCardHeader"] {
+    padding-bottom: 3px !important;
+    overflow: visible !important;
+}
+
+[data-testid="stCard"] [data-testid="stMarkdownContainer"] p {
+    line-height: 1.4 !important;
+    overflow: visible !important;
 }
 
 /* Fallback card styling for explicit .st-key-card_* wrappers if Streamlit renders cards via wrapper */
@@ -516,7 +529,7 @@ header[data-testid="stHeader"] {
 
 /* Secondary / Toolbar buttons — refined macOS hairline control */
 .stButton > button[kind="secondary"],
-[data-testid="stPopover"] > button,
+[data-testid="stPopover"] button,
 [data-testid="stMenuButton"] button[kind="secondary"] {
     background: var(--apple-ctrl-bg) !important;
     border: 1px solid var(--apple-border-strong) !important;
@@ -526,11 +539,17 @@ header[data-testid="stHeader"] {
 
 @media (hover: hover) and (pointer: fine) {
     .stButton > button[kind="secondary"]:hover,
-    [data-testid="stPopover"] > button:hover,
+    [data-testid="stPopover"] button:hover,
     [data-testid="stMenuButton"] button[kind="secondary"]:hover {
         background: var(--apple-surface-hover) !important;
         border-color: var(--apple-accent-border) !important;
     }
+}
+
+/* Keep widget labels high-contrast in both Light and Dark modes */
+[data-testid="stWidgetLabel"],
+[data-testid="stWidgetLabel"] p {
+    color: var(--apple-text-2) !important;
 }
 
 /* Tertiary buttons */
@@ -612,19 +631,23 @@ html[data-apple-theme-sync="1"] [data-baseweb="popover"]:has([data-testid="stMai
         box-shadow 180ms var(--ease-apple-smooth) !important;
 }
 
-[data-testid="stButtonGroup"] button[kind="pills"] {
+[data-testid="stButtonGroup"] button[kind="pills"],
+[data-testid="stBaseButton-pills"] {
     background: var(--apple-ctrl-bg) !important;
     border: 1px solid var(--apple-border-strong) !important;
     color: var(--apple-text-1) !important;
     box-shadow: inset 0 1px 0 var(--apple-specular) !important;
 }
 
-[data-testid="stButtonGroup"] button[kind="pillsActive"] {
+[data-testid="stButtonGroup"] button[kind="pillsActive"],
+[data-testid="stBaseButton-pillsActive"] {
     background: var(--apple-accent-soft) !important;
-    border: 1px solid var(--apple-accent) !important;
+    border: 1.5px solid var(--apple-accent-border) !important;
     color: var(--apple-accent) !important;
-    font-weight: 600 !important;
-    box-shadow: 0 2px 8px -2px var(--apple-accent-glow) !important;
+    font-weight: 650 !important;
+    box-shadow:
+        0 2px 10px -2px var(--apple-accent-glow),
+        inset 0 1px 0 var(--apple-specular) !important;
 }
 
 [data-testid="stButtonGroup"] button[kind="pills"]:active,
@@ -657,18 +680,21 @@ html[data-apple-theme-sync="1"] [data-baseweb="popover"]:has([data-testid="stMai
         box-shadow 180ms var(--ease-apple-spring) !important;
 }
 
-[data-testid="stButtonGroup"] button[kind="segmented_control"] {
+[data-testid="stButtonGroup"] button[kind="segmented_control"],
+[data-testid="stBaseButton-segmented_control"] {
     background: transparent !important;
     color: var(--apple-text-2) !important;
 }
 
 @media (hover: hover) and (pointer: fine) {
-    [data-testid="stButtonGroup"] button[kind="segmented_control"]:hover {
+    [data-testid="stButtonGroup"] button[kind="segmented_control"]:hover,
+    [data-testid="stBaseButton-segmented_control"]:hover {
         color: var(--apple-text-1) !important;
     }
 }
 
-[data-testid="stButtonGroup"] button[kind="segmented_controlActive"] {
+[data-testid="stButtonGroup"] button[kind="segmented_controlActive"],
+[data-testid="stBaseButton-segmented_controlActive"] {
     background: var(--apple-thumb-bg) !important;
     color: var(--apple-text-1) !important;
     font-weight: 600 !important;
@@ -802,9 +828,18 @@ div[data-baseweb="modal"] [data-baseweb="backdrop"],
 @media (max-width: 900px), (pointer: coarse) {
     .stButton > button,
     .stDownloadButton > button,
-    [data-testid="stPopover"] > button,
-    [data-testid="stMenuButton"] button {
-        min-height: 44px;
+    .st-key-theme_toggle_btn button,
+    [data-testid="stPopover"] button,
+    [data-testid="stMenuButton"] button,
+    [data-testid="stButtonGroup"] button,
+    [data-testid="stBaseButton-pills"],
+    [data-testid="stBaseButton-pillsActive"],
+    [data-testid="stBaseButton-segmented_control"],
+    [data-testid="stBaseButton-segmented_controlActive"] {
+        height: auto !important;
+        min-height: 44px !important;
+        padding-top: 9px !important;
+        padding-bottom: 9px !important;
     }
 
     .stMainBlockContainer,
@@ -813,8 +848,28 @@ div[data-baseweb="modal"] [data-baseweb="backdrop"],
     }
 
     .st-key-filter_dock {
-        padding: 0.75rem 0.85rem !important;
+        padding: 0.65rem 0.78rem !important;
     }
+}
+
+/* Keep ECharts toolbar tucked cleanly inside the card bounds */
+[data-testid="stCard"] [data-testid="stElementToolbar"] {
+    right: 6px !important;
+    top: 4px !important;
+}
+
+/* Subtle active cross-filter indicator chip */
+.apple-filter-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 9px;
+    border-radius: var(--radius-pill);
+    background: var(--apple-accent-soft);
+    border: 1px solid var(--apple-accent-border);
+    color: var(--apple-accent);
+    font-size: 0.74rem;
+    font-weight: 600;
 }
 
 /* ==========================================================================

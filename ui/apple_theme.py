@@ -27,14 +27,14 @@ DARK_TOKENS_CSS = """
     --apple-glass-blur: 28px;
     --apple-glass-sat: 190%;
 
-    --apple-accent: #30D158;
-    --apple-accent-hover: #3EE067;
-    --apple-accent-ink: #08120B;
-    --apple-accent-soft: rgba(48, 209, 88, 0.14);
-    --apple-accent-border: rgba(48, 209, 88, 0.30);
-    --apple-accent-glow: rgba(48, 209, 88, 0.24);
-    --apple-banner-bg: rgba(48, 209, 88, 0.09);
-    --apple-banner-border: rgba(48, 209, 88, 0.22);
+    --apple-accent: #4ADE80;
+    --apple-accent-hover: #6EE7B7;
+    --apple-accent-ink: #06210E;
+    --apple-accent-soft: rgba(74, 222, 128, 0.22);
+    --apple-accent-border: rgba(74, 222, 128, 0.56);
+    --apple-accent-glow: rgba(74, 222, 128, 0.28);
+    --apple-banner-bg: rgba(48, 209, 88, 0.12);
+    --apple-banner-border: rgba(74, 222, 128, 0.30);
 
     --apple-teal: #40C8E0;
     --apple-amber: #FF9F0A;
@@ -43,8 +43,8 @@ DARK_TOKENS_CSS = """
     --apple-red-soft: rgba(255, 69, 58, 0.16);
 
     --apple-text-1: #F5F5F7;
-    --apple-text-2: #A1A1A6;
-    --apple-text-3: #6E6E73;
+    --apple-text-2: #B8B8BE;
+    --apple-text-3: #86868B;
 
     --apple-border: rgba(255, 255, 255, 0.09);
     --apple-border-strong: rgba(255, 255, 255, 0.15);
@@ -354,9 +354,9 @@ def build_theme_sync_script(target_label: str, nonce: int) -> str:
         "let attempts = 0;"
         "let closeStep = 0;"
         "let finished = false;"
-        "const maxAttempts = 15;"
+        "const maxAttempts = 20;"
         "document.documentElement.setAttribute('data-apple-theme-sync', '1');"
-        "const failsafe = setTimeout(finish, 1400);"
+        "const failsafe = setTimeout(finish, 1600);"
         "function isMenuOpen(){"
         "  const btn = document.querySelector(menuBtnSel);"
         "  return Boolean(document.querySelector(menuListSel)) || (btn && btn.getAttribute('aria-expanded') === 'true');"
